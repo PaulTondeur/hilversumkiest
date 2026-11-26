@@ -1,70 +1,90 @@
 {
- "stadium": "voorlopig",
- "bijgewerkt": "2026-11-20T09:09:32.201Z",
+ "stadium": "officieel",
+ "bijgewerkt": "2026-11-26T12:42:55.000Z",
  "bron": {
-  "naam": "Gemeente Hilversum, telbestand (osv4-3)",
-  "url": "https://hilversum.nl/sites/default/files/documents/hilversum_gr26_digitale_uitkomst.csv"
+  "naam": "Centraal stembureau Hilversum, proces-verbaal (model P 22-2) en telbestand",
+  "url": "https://hilversum.nl/sites/default/files/documents/hilversum_verkiezingsuitslag_centraalstembureau_gr26.pdf"
  },
  "partijen": {
   "hart-voor-hilversum": {
-   "stemmen": 5579
+   "stemmen": 5579,
+   "zetels": 5
   },
   "pro": {
-   "stemmen": 7936
+   "stemmen": 7936,
+   "zetels": 7
   },
   "d66": {
-   "stemmen": 6543
+   "stemmen": 6543,
+   "zetels": 6
   },
   "vvd": {
-   "stemmen": 4682
+   "stemmen": 4682,
+   "zetels": 4
   },
   "cda": {
-   "stemmen": 4850
+   "stemmen": 4850,
+   "zetels": 4
   },
   "lokaal-een": {
-   "stemmen": 1917
+   "stemmen": 1917,
+   "zetels": 1
   },
   "sp": {
-   "stemmen": 1622
+   "stemmen": 1622,
+   "zetels": 1
   },
   "christenunie": {
-   "stemmen": 1275
+   "stemmen": 1275,
+   "zetels": 1
   },
   "bvnl": {
-   "stemmen": 480
+   "stemmen": 480,
+   "zetels": 0
   },
   "scb": {
-   "stemmen": 114
+   "stemmen": 114,
+   "zetels": 0
   },
   "gewoon-hilversum": {
-   "stemmen": 919
+   "stemmen": 919,
+   "zetels": 0
   },
   "dorp-voor-dorp": {
-   "stemmen": 1165
+   "stemmen": 1165,
+   "zetels": 1
   },
   "stop-betaald-parkeren-vip": {
-   "stemmen": 1112
+   "stemmen": 1112,
+   "zetels": 1
   },
   "opstand-nu": {
-   "stemmen": 192
+   "stemmen": 192,
+   "zetels": 0
   },
   "pvdd": {
-   "stemmen": 2005
+   "stemmen": 2005,
+   "zetels": 2
   },
   "blanco-van-oostveen": {
-   "stemmen": 135
+   "stemmen": 135,
+   "zetels": 0
   },
   "lfd": {
-   "stemmen": 240
+   "stemmen": 240,
+   "zetels": 0
   },
   "volt": {
-   "stemmen": 1968
+   "stemmen": 1968,
+   "zetels": 1
   },
   "fvd": {
-   "stemmen": 4225
+   "stemmen": 4225,
+   "zetels": 4
   },
   "bbb": {
-   "stemmen": 1214
+   "stemmen": 1214,
+   "zetels": 1
   }
  },
  "kandidaten": {
@@ -465,5 +485,80 @@
   "geteld": 60,
   "totaal": 60
  },
- "kandidatenStadium": "voorlopig"
+ "gekozen": {
+  "hart-voor-hilversum": [
+   1,
+   2,
+   3,
+   4,
+   8
+  ],
+  "pro": [
+   1,
+   2,
+   3,
+   4,
+   6,
+   7,
+   12
+  ],
+  "d66": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   14
+  ],
+  "vvd": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "cda": [
+   1,
+   2,
+   3,
+   6
+  ],
+  "lokaal-een": [
+   1
+  ],
+  "sp": [
+   1
+  ],
+  "christenunie": [
+   1
+  ],
+  "bvnl": [],
+  "scb": [],
+  "gewoon-hilversum": [],
+  "dorp-voor-dorp": [
+   1
+  ],
+  "stop-betaald-parkeren-vip": [
+   1
+  ],
+  "opstand-nu": [],
+  "pvdd": [
+   1,
+   2
+  ],
+  "blanco-van-oostveen": [],
+  "lfd": [],
+  "volt": [
+   1
+  ],
+  "fvd": [
+   1,
+   2,
+   3,
+   10
+  ],
+  "bbb": [
+   1
+  ]
+ },
+ "gekozenBron": "bron"
 }

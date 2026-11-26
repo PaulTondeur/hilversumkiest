@@ -146,12 +146,14 @@ ${stoelen.map((st2, i) => `<circle cx="${f(220 + st2.r * Math.cos(st2.hoek))}" c
   <h1>Uitslag gemeenteraadsverkiezing 2026</h1>
   <p class="uk-meta">${meta || 'Gemeente Hilversum, woensdag 18 november 2026.'}</p>
 </div>`;
+    // Na de vaststelling staat de tijdlijn in de verleden tijd.
+    const klaar = st === 'officieel';
     const tijden = `<h2>Wanneer welke cijfers</h2>
 <ol class="tijdlijn">
-<li><time datetime="2026-11-18T21:00">Woensdag 18 november, 21.00 uur</time><span>De stembureaus sluiten. Elk stembureau telt de stemmen per partij.</span></li>
-<li><time datetime="2026-11-18">Woensdagavond en -nacht</time><span>De gemeente maakt de tussenstanden en de voorlopige uitslag per partij bekend. De site neemt ze over zodra ze verschijnen.</span></li>
-<li><time datetime="2026-11-19">Donderdag 19 november</time><span>De stemmen worden per kandidaat geteld. Daarna staan hier ook de voorkeurstemmen.</span></li>
-<li><time datetime="2026-11-26T10:00">Donderdag 26 november, 10.00 uur</time><span>Het centraal stembureau stelt de officiële uitslag vast en maakt bekend wie er gekozen zijn.</span></li>
+<li><time datetime="2026-11-18T21:00">Woensdag 18 november, 21.00 uur</time><span>${klaar ? 'De stembureaus sloten. Elk stembureau telde de stemmen per partij.' : 'De stembureaus sluiten. Elk stembureau telt de stemmen per partij.'}</span></li>
+<li><time datetime="2026-11-18">Woensdagavond en -nacht</time><span>${klaar ? 'De gemeente maakte de tussenstanden en de voorlopige uitslag per partij bekend.' : 'De gemeente maakt de tussenstanden en de voorlopige uitslag per partij bekend. De site neemt ze over zodra ze verschijnen.'}</span></li>
+<li><time datetime="2026-11-19">Donderdag 19 november</time><span>${klaar ? 'De stemmen zijn per kandidaat geteld.' : 'De stemmen worden per kandidaat geteld. Daarna staan hier ook de voorkeurstemmen.'}</span></li>
+<li><time datetime="2026-11-26T10:00">Donderdag 26 november, 10.00 uur</time><span>${klaar ? 'Het centraal stembureau heeft de officiële uitslag vastgesteld en bekendgemaakt wie er gekozen zijn.' : 'Het centraal stembureau stelt de officiële uitslag vast en maakt bekend wie er gekozen zijn.'}</span></li>
 </ol>`;
     if (st === 'wacht') {
       return `${kop}
