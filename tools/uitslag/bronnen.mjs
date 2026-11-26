@@ -95,6 +95,11 @@ function csvRegels(tekst) {
   }
   return regels;
 }
+// Een telbestand van de gemeente is meestal UTF-8, maar een csv die in Excel is opgeslagen staat in Windows-1252.
+export function ontcijfer(buf) {
+  try { return new TextDecoder('utf-8', { fatal: true }).decode(buf); } catch { return new TextDecoder('windows-1252').decode(buf); }
+}
+
 export function leesOsv(tekst) {
   const r = csvRegels(tekst);
   const kop = r.findIndex((c) => c[0] === 'Lijstnummer' && c[4] === 'Totaal');

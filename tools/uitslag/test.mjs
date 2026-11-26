@@ -5,7 +5,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { leesEmlTelling, leesEmlResultaat, leesOsv, naarUitslag } from './bronnen.mjs';
+import { leesEmlTelling, leesEmlResultaat, leesOsv, naarUitslag, ontcijfer } from './bronnen.mjs';
 import { controleer, vergelijk, vulAan, waarschuwingen } from '../../src/uitslagcontrole.mjs';
 import { verdeelZetels, gekozenen } from '../../src/zetels.mjs';
 
@@ -71,6 +71,7 @@ const osv = leesOsv(lees('tk2025-hilversum-osv4-3.csv'));
 test('osv4-3: partijen, kandidaten en stembureaus gelezen', osv.lijsten.length > 20 && osv.bureaus.totaal > 40 && osv.datum === '2025-10-29', `${osv.lijsten.length} partijen, ${osv.bureaus.totaal} stembureaus`);
 test('osv4-3: geldige stemmen = som van de partijen', osv.geldig === osv.lijsten.reduce((n, l) => n + l.stemmen, 0), `${osv.geldig}`);
 test('osv4-3: voorkeurstemmen tellen per partij op', osv.lijsten.every((l) => Object.values(l.kandidaten).reduce((a, b) => a + b, 0) === l.stemmen));
+test('telbestand in Windows-1252 (Excel) en in UTF-8 geeft dezelfde namen', ontcijfer(Buffer.from('Lokaal Eén', 'latin1')) === 'Lokaal Eén' && ontcijfer(Buffer.from('Lokaal Eén', 'utf8')) === 'Lokaal Eén');
 
 // ---------- Kapotte en onvolledige bronnen ----------
 const xml = lees('gr2022-hilversum-510b-ingekort.eml.xml');

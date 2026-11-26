@@ -15,7 +15,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-import { leesEmlTelling, leesEmlResultaat, leesOsv, leesTabellen, naarUitslag, zelfdePartij } from './bronnen.mjs';
+import { leesEmlTelling, leesEmlResultaat, leesOsv, leesTabellen, naarUitslag, ontcijfer, zelfdePartij } from './bronnen.mjs';
 import { publiceer, beoordeel } from './publiceer.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
@@ -62,7 +62,7 @@ function pakUit(buf) {
   fs.writeFileSync(path.join(map, 'bron.zip'), buf);
   execFileSync('unzip', ['-qq', '-o', 'bron.zip', '-d', 'inhoud'], { cwd: map, timeout: 60000 });
   const uit = [];
-  const loop = (d) => { for (const f of fs.readdirSync(d, { withFileTypes: true })) { const p = path.join(d, f.name); if (f.isDirectory()) loop(p); else if (/\.(xml|csv)$/i.test(f.name)) uit.push({ naam: f.name, tekst: fs.readFileSync(p, 'utf8') }); } };
+  const loop = (d) => { for (const f of fs.readdirSync(d, { withFileTypes: true })) { const p = path.join(d, f.name); if (f.isDirectory()) loop(p); else if (/\.(xml|csv)$/i.test(f.name)) uit.push({ naam: f.name, tekst: ontcijfer(fs.readFileSync(p)) }); } };
   loop(path.join(map, 'inhoud'));
   return uit;
 }
@@ -101,7 +101,7 @@ async function main() {
     try {
       const buf = await haalTekst(link);
       if (!buf) continue;
-      delen = /\.zip(\?|$)/i.test(link) ? pakUit(buf) : [{ naam: link, tekst: buf.toString('utf8') }];
+      delen = /\.zip(\?|$)/i.test(link) ? pakUit(buf) : [{ naam: link, tekst: ontcijfer(Buffer.from(buf)) }];
     } catch (err) { onleesbaar.push(`${link}: ${err.message}`); continue; }
     for (const { naam, tekst } of delen) {
       try {
